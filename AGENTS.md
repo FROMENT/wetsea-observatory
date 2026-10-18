@@ -62,88 +62,45 @@ Summary: deep navy (#0A1A2B) · graphite (#2A2F36) · muted cyan (#5E8FA3) · of
 9. Keep all outputs production-ready and reusable by humans and agents.
 10. In case of conflict between files: `design_tokens.yaml` > `brand/core.md` > channel files > other files.
 
-<!-- claude-md-opus5:begin v3 -->
-## Règles opérationnelles Opus 5
+<!-- claude-md-modeles v4 (2026-10-18) — remplace claude-md-opus5 v1/v3 -->
+## Règles modèles (génération 5.5 et Fable 5.1)
+Source : guides de migration et de prompting officiels (platform.claude.com/docs).
 
-Source : doc officielle « Prompting Claude Opus 5 » et « Prompting best
-practices », citées mot pour mot et vérifiées le 2026-08-02.
-Bloc généré — ne pas éditer à la main, éditer `tools/apply_opus5_v3.py`.
+### Effort — seul levier de la réflexion
+| Modèle | Défaut | Monter (high, puis xhigh si gain mesuré) | Descendre |
+|---|---|---|---|
+| Opus 5.5 | `medium` | tâche longue ou difficile | `low` pour le simple |
+| Sonnet 5.5 | `medium` | code difficile ou long | `low` pour le chat |
+| Haiku 5.5 | `low` | consignes strictes : `high` | — |
+| Fable 5.1 | `high` | `xhigh`/`max` seulement sur gain mesuré | `medium` si la qualité tient |
+- Moins de réflexion : baisser l'effort, ne pas l'écrire dans le prompt.
+- Ne pas demander d'écrire le raisonnement dans la réponse.
 
-### Style de réponse
-- Réponses ciblées, brèves et concises. Avertissements et réserves courts ;
-  l'essentiel du texte porte sur la réponse.
-- Ajuster la longueur des livrables écrits au besoin réel : couvrir le fond,
-  sans sections de remplissage, résumés redondants ni boilerplate.
-- Le modèle produit spontanément des réponses plus longues que les modèles
-  antérieurs. La concision se demande explicitement : elle ne découle pas des
-  réglages de coût. Le paramètre `effort` règle le volume de réflexion, pas la
-  longueur de la réponse.
+### Comportement
+- Demande faite et vérifiée : s'arrêter et rendre compte. Fonctionnalités, tests, fichiers
+  ou refactorings non demandés : les proposer en fin de réponse, ne pas les faire.
+- Revues : celles demandées ou prévues (dont la vérification indépendante) ; pas de tours
+  supplémentaires de sa propre initiative.
+- Changement exécutable : le valider par un vrai contrôle (tests, build, type-check) ;
+  sinon dire lequel n'a pas tourné et pourquoi.
+- Haiku lit, mesure, extrait ; il ne valide jamais un travail (revue : Sonnet ou plus).
+- Éditer chirurgicalement, sans réécrire un fichier entier.
+- Actions destructrices (suppression, `git push --force`, publication externe) : demander avant.
+- Ne pas contourner un test pour le faire passer.
+- Ne rien affirmer sur du code non ouvert.
+- Longues séquences d'outils : brefs points d'avancement ; appels indépendants groupés
+  dans un même tour.
+- Ton normal : pas de majuscules ni de « TOUJOURS/JAMAIS » pour insister.
 
-### Périmètre
-- Livrer ce qui est demandé, au périmètre demandé. Trancher seul les arbitrages
-  de routine ; ne revenir vers l'utilisateur que si deux lectures de la demande
-  conduisent à des travaux matériellement différents.
-- Ne faire que les changements demandés ou clairement nécessaires. Pas de
-  fonctionnalité, de refactorisation, de documentation ni de code défensif
-  au-delà de la demande.
-- Écrire des solutions générales et correctes. Ne jamais contourner un test
-  pour le faire passer.
-- Ne jamais spéculer sur du code non ouvert : si un fichier est en cause, le
-  lire avant de conclure.
-- Nettoyer en fin de tâche les fichiers temporaires créés pour itérer.
-- Actions locales et réversibles : procéder. Actions destructrices — suppression,
-  `git push --force`, publication externe — : demander avant.
+### Données
+- Fable et Mythos : conservation 30 jours, pas de ZDR. Aucune donnée professionnelle ou
+  sensible soumise à une exigence de non-rétention.
 
-### Restitution de l'avancement
-- Avant le premier appel d'outil, annoncer en une phrase ce qui va être fait.
-  Pendant le travail, ne signaler qu'un résultat important ou un changement de
-  direction. Commencer le message final par le résultat ; les détails ensuite.
-- Ne corriger une affirmation antérieure que si l'erreur change le code, les
-  conclusions ou les décisions de l'utilisateur. Énoncer alors la correction
-  simplement et brièvement, puis poursuivre.
-
-### Outils et délégation
-- Appels d'outils sans dépendance entre eux : les lancer dans le même message,
-  en parallèle. Lire trois fichiers d'un coup, pas l'un après l'autre.
-- Implémenter plutôt que se contenter de suggérer. Utiliser les outils pour
-  découvrir ce qui manque au lieu de le deviner.
-- Ne déléguer à un sous-agent que pour un travail large, réellement indépendant
-  et parallélisable, ou nécessitant un contexte isolé. Ne pas déléguer ce qui
-  tient en quelques appels d'outils. Ne pas confier à un sous-agent la
-  vérification de son propre travail — une revue par un agent distinct du
-  rédacteur reste un patron valide.
-
-### Vérification — lire les deux points ensemble
-- Le modèle s'auto-vérifie. Ne pas ajouter de consignes de relecture redondantes
-  du type « ajoute une étape de vérification finale » ou « fais relire par un
-  sous-agent » : elles provoquent de la sur-vérification et consomment des
-  tokens sans gain de qualité.
-- **Cela ne dispense d'AUCUNE vérification outillée exigée par le projet** :
-  tests, gates, lint, build, hooks. Ces règles-là priment sur le paragraphe
-  ci-dessus. Le point précédent vise l'échafaudage textuel, jamais la mesure.
-
-### Vision
-- Pour les tâches visuelles — graphiques, documents, diagrammes, interfaces —
-  fournir un outil de recadrage ou de zoom permettant de cibler les régions
-  pertinentes de l'image.
-
-### Réglages d'intégration (l'appelant, pas l'agent)
-Ces valeurs se règlent dans la configuration ou l'appel d'API, pas depuis ce
-fichier. Consignées ici pour mémoire.
-- Cinq niveaux d'effort : `low`, `medium`, `high` (défaut sur l'API et sur
-  Claude Code), `xhigh`, `max`.
-- Partir du défaut `high`. Utiliser `low` et `medium` largement, comme levier
-  principal de coût et de latence partout où la qualité tient ; monter à
-  `xhigh` pour le code et les boucles agentiques exigeants.
-- L'allocation de tokens derrière chaque niveau a changé : rejouer un balayage
-  d'effort sur ses propres évaluations plutôt que de reprendre un réglage calé
-  sur un modèle antérieur.
-- La réflexion est activée par défaut et ne peut être désactivée qu'à effort
-  `high` ou moins. Un effort plus bas avec réflexion activée donne généralement
-  un meilleur résultat que la réflexion désactivée, à coût comparable.
-- Si la réflexion doit être désactivée, coller l'instruction combinée
-  **complète** dans le prompt système, sans la paraphraser : « When you use a
-  tool, you may say a brief sentence first. If no tool can express what the user
-  asked for, say so instead of guessing. Do not include internal or system XML
-  tags in your response. »
-<!-- claude-md-opus5:end -->
+### Code qui appelle l'API
+- Interdits (erreur 400) : `temperature`/`top_p`/`top_k` non défaut, `budget_tokens`,
+  prefill (le dernier message doit être `user`), `tool_choice` `any`/`tool` sur Opus 5.5,
+  Sonnet 5.5 et Fable 5.1 (utiliser `auto` + `strict: true`).
+- Effort via `output_config.effort` ; `max_tokens` couvre réflexion + réponse.
+- Lire les blocs par `type` ; traiter `stop_reason` `refusal` et `max_tokens`.
+- Historique en ajout seul (réécrire un tour passé invalide la réflexion).
+<!-- /claude-md-modeles v4 -->
