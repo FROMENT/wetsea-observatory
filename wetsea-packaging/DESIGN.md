@@ -107,7 +107,7 @@ features make this clean regardless of vendor:
   for this specific job: `output_config.format` enforces the strict schema, and the
   **citations** feature (`citations: {enabled: true}` on each `document` block) yields the
   exact `cited_text → fact` mapping the "sources d'or" section needs — arguably a better
-  fit than Gemini for the *cited, schema-locked* shape you want. Model id `claude-opus-4-8`;
+  fit than Gemini for the *cited, schema-locked* shape you want. Model id `claude-opus-5-5`;
   default to streaming for the long generation.
 
 I won't write generation code until you pick the lane (and I won't quietly drop Anthropic

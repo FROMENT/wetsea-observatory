@@ -97,12 +97,17 @@ export async function generateKit(
   let last = "no output produced";
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const res = await client.messages.create({
-      model: env.GENERATION_MODEL || "claude-opus-4-8",
-      max_tokens: 8000,
+      model: env.GENERATION_MODEL || "claude-opus-5-5",
+      max_tokens: 16000,
       thinking: { type: "adaptive" },
       system: SYSTEM_PROMPT,
       messages,
     });
+
+    // A refusal or a max_tokens cut is a hard failure: never parse or return partial text.
+    if (res.stop_reason === "refusal" || res.stop_reason === "max_tokens") {
+      throw new Error(`generation failed at attempt ${attempt}: stop_reason=${res.stop_reason}`);
+    }
 
     const textBlock = res.content.find((b): b is Anthropic.TextBlock => b.type === "text");
     const text = textBlock?.text ?? "";

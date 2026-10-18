@@ -28,7 +28,7 @@ class_name = "PublishWorkflow"
 
 [vars]
 SITE_REPO = "FROMENT/wetandseaai-site"
-GENERATION_MODEL = "claude-opus-4-8"
+GENERATION_MODEL = "claude-opus-5-5"
 # DRIVE_ROOT_FOLDER_ID is the Drive folder id of /WetSea (set as a var or secret).
 DRIVE_ROOT_FOLDER_ID = ""
 # YouTube write-back is OPT-IN. "false" (default) = compose only (dry-run); "true" = update the video.
