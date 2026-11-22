@@ -67,13 +67,40 @@ for (const kit of kits) {
   if (!good) { bad++; if (v.length) console.log("    ", v.join("; ")); }
 }
 const broken = structuredClone(kits[0]);
-broken.titre = "x".repeat(80);                       // length rule
+broken.titre = "x".repeat(80);                       // length rule (max 70)
 broken.chapitrage_youtube[0].timestamp = "01:00";     // chapter rule
 broken.hook_intro = "Une approche révolutionnaire.";  // anti-drift: forbidden phrase
 const bv = validateKit(broken);
 const caughtDrift = bv.some((x) => x.includes("forbidden phrase"));
 console.log(\`  \${bv.length >= 3 && caughtDrift ? "ok" : "BAD"} negative-control  violations=\${bv.length} drift=\${caughtDrift}\`);
 if (bv.length < 3 || !caughtDrift) bad++;
+
+// Titles: the canon's ceiling is 70, and abusive capitals are banned. Both are
+// checked against the canon's own examples so a regression shows up as a
+// mismatch with channels/youtube_titles.md rather than a silent loosening.
+const titleCase = (titre) => {
+  const k = structuredClone(kits[0]);
+  k.titre = titre;
+  return validateKit(k).filter((x) => x.startsWith("titre"));
+};
+const t70 = titleCase("x".repeat(70)).length === 0;        // exactly at the ceiling: allowed
+const t71 = titleCase("x".repeat(71)).length === 1;        // one over: rejected
+const shout = titleCase("La VÉRITÉ sur les cables sous-marins").some((x) => x.includes("capitals"));
+const acronym = titleCase("BGP et VLCC : ce que revele une carte des AS").length === 0;
+console.log(\`  \${t70 && t71 && shout && acronym ? "ok" : "BAD"} titles  70=\${t70} 71=\${t71} shouting=\${shout} acronyms-ok=\${acronym}\`);
+if (!(t70 && t71 && shout && acronym)) bad++;
+
+// Taxonomy: the four canonical labels are accepted, [IDEOLOGICAL] is not.
+const labelCase = (label) => {
+  const k = structuredClone(kits[0]);
+  k.faits_marquants[0].label = label;
+  return validateKit(k).some((x) => x.includes("label invalid"));
+};
+const four = ["OBSERVED", "INFERRED", "HYPOTHETICAL", "UNKNOWN"].every((l) => !labelCase(l));
+const noIdeo = labelCase("IDEOLOGICAL");
+console.log(\`  \${four && noIdeo ? "ok" : "BAD"} taxonomy  four-labels=\${four} rejects-IDEOLOGICAL=\${noIdeo}\`);
+if (!(four && noIdeo)) bad++;
+
 process.exit(bad === 0 ? 0 : 1);
 `,
   );

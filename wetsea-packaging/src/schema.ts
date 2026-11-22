@@ -1,7 +1,12 @@
 import { z } from "zod";
 
 // --- Fact taxonomy (WetSeaTech directive) ---
-export const FACT_LABELS = ["OBSERVED", "INFERRED", "HYPOTHETICAL"] as const;
+// Canonical definition: brand/editorial_voice.md § "Hiérarchie de preuve",
+// echoed in MASTER_DIRECTIVES.md as "Epistemic Separation". One axis only —
+// how well established a claim is. [IDEOLOGICAL] is deliberately absent: it
+// describes framing, a different axis, and the canon's stance on ideology is
+// to reject it, not to publish a "fait marquant" wearing that label.
+export const FACT_LABELS = ["OBSERVED", "INFERRED", "HYPOTHETICAL", "UNKNOWN"] as const;
 
 export const FaitSchema = z.object({
   label: z.enum(FACT_LABELS),

@@ -121,7 +121,7 @@ SDK calls into the Gemini codebase — the skill is explicit about that).
    schema for `sources.json` (title, url-or-drive-id, claim, fact-label).
 2. **Reader**: Drive `readonly` client → pulls brief + sources for a given video-id.
 3. **Generator**: sources → packaging-kit JSON via structured outputs + citations.
-4. **Validator**: assert the strict schema + the task's hard rules (titre ≤60, hook ≤200,
+4. **Validator**: assert the strict schema + the task's hard rules (titre ≤70, hook ≤200,
    CTA ≤80, chapitrage starts `00:00 Introduction`, ≥3 chapters MM:SS).
 5. **Wire into** `article_publish.py` so the kit flows to the Hugo article.
 

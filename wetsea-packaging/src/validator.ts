@@ -4,6 +4,13 @@ import { FACT_LABELS, BRAND } from "./schema";
 const MMSS = /^\d{2}:\d{2}$/;
 const len = (s: string) => [...s].length; // count code points, not UTF-16 units
 
+// "majuscules abusives (TOUT EN MAJUSCULES = interdit)" — channels/youtube_titles.md.
+// A run of 6+ capitals is the discriminator: every clickbait example the canon
+// forbids trips it (VÉRITÉ, CHOQUANT, PERSONNE, INCROYABLE, SECRET, EFFONDRER)
+// while every domain acronym it uses stays under it (BGP, VLCC, IETF, AS, AE).
+// \p{Lu} rather than A-Z so accented capitals count.
+const SHOUTING = /\p{Lu}{6,}/u;
+
 function toSeconds(ts: string): number {
   const [m, s] = ts.split(":").map(Number);
   return m * 60 + s;
@@ -17,7 +24,11 @@ function toSeconds(ts: string): number {
 export function validateKit(k: EditorialKit): string[] {
   const v: string[] = [];
 
-  if (len(k.titre) > 60) v.push(`titre is ${len(k.titre)} chars (max 60)`);
+  // 70 is the canon's hard ceiling (channels/youtube_titles.md: "Longueur
+  // maximale 70", ideal 50–65) and the point where YouTube truncates on mobile.
+  if (len(k.titre) > 70) v.push(`titre is ${len(k.titre)} chars (max 70)`);
+  if (SHOUTING.test(k.titre))
+    v.push(`titre uses abusive capitals ("${k.titre.match(SHOUTING)?.[0]}") — the canon forbids them`);
   if (len(k.hook_intro) > 200) v.push(`hook_intro is ${len(k.hook_intro)} chars (max 200)`);
   if (len(k.ecran_de_fin_cta) > 80) v.push(`ecran_de_fin_cta is ${len(k.ecran_de_fin_cta)} chars (max 80)`);
 

@@ -59,7 +59,7 @@ Rien ne part en ligne sans validation :
 
 ## 4. Points de contrôle qualité
 
-- Les 3 faits sont-ils correctement étiquetés (OBSERVED / INFERRED / HYPOTHETICAL) ?
+- Les 3 faits sont-ils correctement étiquetés (OBSERVED / INFERRED / HYPOTHETICAL / UNKNOWN) ?
 - Les sources marquées `à vérifier` ont-elles été confirmées ?
 - Les chapitres commencent-ils par `00:00 Introduction` et suivent-ils la vidéo ?
 - Le titre est-il sobre (pas de sensationnalisme, pas de phrase interdite) ?

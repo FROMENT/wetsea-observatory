@@ -155,8 +155,10 @@ video (Drive pipeline, or a transcript-based generator), collect them into a
 
 ## Hard rules enforced (validator.ts, drives the retry loop)
 
-- `titre` ≤ 60, `hook_intro` ≤ 200, `ecran_de_fin_cta` ≤ 80 (code points)
-- exactly 3 `faits_marquants`, each labelled OBSERVED / INFERRED / HYPOTHETICAL
+- `titre` ≤ 70 (cible 50–65), `hook_intro` ≤ 200, `ecran_de_fin_cta` ≤ 80 (code points)
+- `titre` sans majuscules abusives (aucune suite de 6+ capitales)
+- exactly 3 `faits_marquants`, each labelled OBSERVED / INFERRED / HYPOTHETICAL / UNKNOWN
+  (canonical list: `brand/editorial_voice.md` § Hiérarchie de preuve)
 - `chapitrage_youtube`: ≥ 3 chapters, MM:SS, strictly chronological, first is
   `{ "00:00", "Introduction" }`
 - referential integrity: every fact `source_ref` matches a `sources_or.document`

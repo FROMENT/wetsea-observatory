@@ -15,9 +15,9 @@ crédibilité, **aucun sensationnalisme**.
 
 | Élément | Règle |
 |---|---|
-| **Titre** | affirmation directe et mesurable, ≤ 60 caractères, sans hyperbole/buzzword |
+| **Titre** | affirmation directe et mesurable, ≤ 70 caractères (cible 50–65), sans hyperbole/buzzword, sans majuscules abusives |
 | **Hook (CLAC)** | Contexte · Lean-in · Arrest · Counterdirection ; crée un vrai écart de connaissance ; ≤ 200 caractères ; pas d'auto-présentation |
-| **Faits** | exactement 3, chacun étiqueté `[OBSERVED]` / `[INFERRED]` / `[HYPOTHETICAL]` ; `source_ref` = un `document` des sources d'or |
+| **Faits** | exactement 3, chacun étiqueté `[OBSERVED]` / `[INFERRED]` / `[HYPOTHETICAL]` / `[UNKNOWN]` ; `source_ref` = un `document` des sources d'or |
 | **CTA** | pas de marketing, orienté action, ≤ 80 caractères |
 | **Chapitres** | ≥ 3, format `MM:SS`, chronologiques, le premier est `00:00 Introduction` |
 | **Interdits** | « en conclusion », « révolutionnaire », « game changer », « incontournable », « n'oubliez pas de liker » |

@@ -6,7 +6,7 @@ export interface SourceEntry {
   auteur?: string;
   date?: string;
   claim: string;
-  fait_label?: "OBSERVED" | "INFERRED" | "HYPOTHETICAL";
+  fait_label?: "OBSERVED" | "INFERRED" | "HYPOTHETICAL" | "UNKNOWN";
   url?: string;
 }
 

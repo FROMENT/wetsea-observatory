@@ -8,7 +8,7 @@ cohérentes. En tant qu'utilisateur, voici ce que tu trouves et où.
 ## Sur YouTube (`@wetseatech`)
 
 Chaque vidéo traitée reçoit :
-- un **titre** court et précis (≤ 60 caractères) ;
+- un **titre** court et précis (≤ 70 caractères, cible 50–65) ;
 - une **description** qui s'ouvre sur une accroche, puis liste les **chapitres**
   (cliquables — YouTube les détecte automatiquement) et les **sources** ;
 - les **chapitres** permettent de sauter directement à une section.
