@@ -27,6 +27,11 @@ jobs:
           cache-dependency-path: wetsea-packaging/package-lock.json
       - run: npm ci
       - run: npm run typecheck
+      # Pins the canon's hard rules (title ceiling, abusive capitals, the four
+      # evidence labels, forbidden phrases, chapter rules) against the pilot
+      # kits. `unit` only: it is pure and offline, whereas `serve` would start
+      # `wrangler dev`.
+      - run: node .claude/skills/run-wetsea-packaging/driver.mjs unit
 
   studio:
     runs-on: ubuntu-latest
