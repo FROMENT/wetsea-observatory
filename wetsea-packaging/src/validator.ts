@@ -11,6 +11,13 @@ const len = (s: string) => [...s].length; // count code points, not UTF-16 units
 // \p{Lu} rather than A-Z so accented capitals count.
 const SHOUTING = /\p{Lu}{6,}/u;
 
+// Phrase matching has to survive apostrophe style: the canon writes "à l’ère de"
+// and "n’oubliez pas" with U+2019, while a model may emit ASCII "'" (or the
+// reverse). Comparing raw, "à l’ère de" does not contain "à l'ère de" — the ban
+// would silently never fire. Fold the quote variants and runs of whitespace.
+const norm = (s: string) =>
+  s.toLowerCase().replace(/[’‘ʼ`´]/g, "'").replace(/\s+/g, " ");
+
 function toSeconds(ts: string): number {
   const [m, s] = ts.split(":").map(Number);
   return m * 60 + s;
@@ -67,17 +74,17 @@ export function validateKit(k: EditorialKit): string[] {
   // them; enforce it here so a drifted phrasing cannot slip through the retry
   // loop or the /publish re-validation. Scan the model-authored fields only —
   // not sources_or claims, which are verbatim external quotes.
-  const authored = [
-    k.titre,
-    k.hook_intro,
-    k.ecran_de_fin_cta,
-    ...k.faits_marquants.map((f) => f.fait),
-    ...k.chapitrage_youtube.map((c) => c.titre),
-  ]
-    .join("\n")
-    .toLowerCase();
+  const authored = norm(
+    [
+      k.titre,
+      k.hook_intro,
+      k.ecran_de_fin_cta,
+      ...k.faits_marquants.map((f) => f.fait),
+      ...k.chapitrage_youtube.map((c) => c.titre),
+    ].join("\n"),
+  );
   for (const phrase of BRAND.WetSeaTech.forbidden_phrases)
-    if (authored.includes(phrase.toLowerCase()))
+    if (authored.includes(norm(phrase)))
       v.push(`forbidden phrase "${phrase}" appears in the kit (brand canon bans it)`);
 
   return v;

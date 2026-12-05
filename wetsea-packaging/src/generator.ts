@@ -29,8 +29,18 @@ SOURCES D'OR — pour chaque source : document | auteur | date | claim | fait_as
   N'invente aucune source : utilise uniquement celles fournies.
 CHAPITRAGE YOUTUBE — au moins 3 chapitres, format MM:SS, strictement chronologiques. Le
   PREMIER chapitre est OBLIGATOIREMENT { "timestamp": "00:00", "titre": "Introduction" }.
-PHRASES INTERDITES — n'emploie jamais : "en conclusion", "révolutionnaire", "game changer",
-  "incontournable", "n'oubliez pas de liker".
+PHRASES INTERDITES (rejet automatique) — n'emploie JAMAIS : "il est important de noter",
+  "en conclusion", "en résumé", "De plus," (comme transition), "dans un monde où",
+  "à l'ère de", "incroyable", "magique", "révolutionnaire", "moreover", "furthermore",
+  "game changer", "in conclusion", "incontournable", ni aucune formule d'engagement
+  ("n'oubliez pas de liker", "smash the...", "si vous avez aimé", "like et abonnez-vous")
+  ou de clickbait ("vous ne croirez pas", "la vérité sur").
+MOTS VAGUES — à éviter, sans rejet automatique : "important", "essentiel", "critique",
+  "optimiser", "améliorer", "renforcer". Préfère un effet mesurable, une conséquence
+  directe ou un exemple concret. Exception : "critique" reste légitime dans un terme
+  technique établi ("infrastructure critique", "chemin critique").
+TRANSITIONS — coupes directes, pas de liaisons mécaniques. Supprime toute phrase qui
+  pourrait s'appliquer à n'importe quel sujet.
 
 CONTRAT DE SORTIE — réponds UNIQUEMENT avec un objet JSON valide, sans aucun texte ni balise
 Markdown autour, conforme exactement à ce schéma :

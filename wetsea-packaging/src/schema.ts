@@ -46,17 +46,60 @@ export const BRAND = {
   WetSeaTech: {
     project: "WetSeaTech",
     tone_flags: ["analytical", "restrained_irony"],
+    // Hard-rejected by the validator. Sources, in order below:
+    //  · notebooklm/directives.md § ANTI-AI LANGUAGE FILTER "Forbidden expressions"
+    //  · prompts/script_template.md + channels/youtube.md — banned CTA wordings
+    //  · channels/youtube_titles.md — banned clickbait formulas
+    // "de plus," carries its comma on purpose: that is the mechanical connector
+    // the canon bans, while the bare bigram also means "more than" ("un câble de
+    // plus de 5 000 km"), which is legitimate and must not be rejected.
+    // The canon's separate "Avoid vague words" list is NOT here — see VAGUE_WORDS.
     forbidden_phrases: [
+      "il est important de noter",
       "en conclusion",
+      "en résumé",
+      "de plus,",
+      "dans un monde où",
+      "à l'ère de",
+      "incroyable",
+      "magique",
       "révolutionnaire",
+      "moreover",
+      "furthermore",
       "game changer",
-      "incontournable",
+      "in conclusion",
       "n'oubliez pas de liker",
+      "smash the",
+      "si vous avez aimé",
+      "like et abonnez-vous",
+      "vous ne croirez pas",
+      "la vérité sur",
+      "incontournable", // not canon-sourced: pipeline-originated, kept for continuity
     ],
     color_palette: { primary: "#0A1A2B", secondary: "#2A2F36", accent: "#5E8FA3" },
     visual_style: "technical_documentary",
   },
 } as const;
+
+/**
+ * The canon's SECOND tier: notebooklm/directives.md says "Avoid vague words",
+ * a deliberately weaker verb than the "Forbidden expressions" above. They are
+ * steered in the generation prompt, not hard-rejected, for two reasons: the
+ * canon does not forbid them, and "critique" is a load-bearing term of this
+ * channel's own subject ("infrastructure critique", "chemin critique") — a
+ * hard ban would reject correct copy.
+ *
+ * Deliberately outside BRAND: assembleKit() spreads BRAND into every kit, and
+ * this list is guidance for the model, not an invariant to publish.
+ */
+export const VAGUE_WORDS = [
+  "important",
+  "essentiel",
+  "critique",
+  "optimiser",
+  "améliorer",
+  "renforcer",
+] as const;
 
 export type Channel = keyof typeof BRAND;
 

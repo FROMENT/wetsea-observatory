@@ -20,7 +20,7 @@ crédibilité, **aucun sensationnalisme**.
 | **Faits** | exactement 3, chacun étiqueté `[OBSERVED]` / `[INFERRED]` / `[HYPOTHETICAL]` / `[UNKNOWN]` ; `source_ref` = un `document` des sources d'or |
 | **CTA** | pas de marketing, orienté action, ≤ 80 caractères |
 | **Chapitres** | ≥ 3, format `MM:SS`, chronologiques, le premier est `00:00 Introduction` |
-| **Interdits** | « en conclusion », « révolutionnaire », « game changer », « incontournable », « n'oubliez pas de liker » |
+| **Interdits** | 20 phrases rejetées automatiquement : filtre anti-IA du canon (`notebooklm/directives.md`), formules d'engagement (`prompts/script_template.md`) et clickbait (`channels/youtube_titles.md`). Liste effective : `BRAND.forbidden_phrases` dans `src/schema.ts`. Les « mots vagues » du canon sont guidés dans le prompt, pas rejetés (« infrastructure critique » est légitime) |
 
 ## Où c'est codifié (et comment le modifier)
 

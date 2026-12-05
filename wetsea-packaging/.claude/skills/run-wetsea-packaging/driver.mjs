@@ -90,6 +90,30 @@ const acronym = titleCase("BGP et VLCC : ce que revele une carte des AS").length
 console.log(\`  \${t70 && t71 && shout && acronym ? "ok" : "BAD"} titles  70=\${t70} 71=\${t71} shouting=\${shout} acronyms-ok=\${acronym}\`);
 if (!(t70 && t71 && shout && acronym)) bad++;
 
+// Forbidden phrases: the canon's two tiers are enforced differently on purpose.
+// "de plus," (connector) is banned while "de plus de 5 000 km" (quantity) is not,
+// the match survives apostrophe style, and the vague words stay allowed because
+// "infrastructure critique" is correct copy here.
+const phraseCase = (text) => {
+  const k = structuredClone(kits[0]);
+  k.hook_intro = text;
+  return validateKit(k).some((x) => x.includes("forbidden phrase"));
+};
+const banned = [
+  "Il est important de noter que le trafic augmente.",
+  "De plus, le câble relie deux continents.",
+  "\u00c0 l\u2019\u00e8re de l\u2019IA, les ports changent.",   // U+2019 vs ASCII in the canon
+  "Smash the like button",
+  "La vérité sur les câbles sous-marins",
+].every(phraseCase);
+const allowed = [
+  "Un câble de plus de 5 000 km relie deux continents.",
+  "L\u2019infrastructure critique maritime dépend de 400 câbles.",
+  "Pour aller plus loin : la carte TeleGeography.",
+].every((t) => !phraseCase(t));
+console.log(\`  \${banned && allowed ? "ok" : "BAD"} phrases  banned-caught=\${banned} legitimate-kept=\${allowed}\`);
+if (!(banned && allowed)) bad++;
+
 // Taxonomy: the four canonical labels are accepted, [IDEOLOGICAL] is not.
 const labelCase = (label) => {
   const k = structuredClone(kits[0]);
