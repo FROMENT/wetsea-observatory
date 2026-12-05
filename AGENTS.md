@@ -59,3 +59,46 @@ Summary: deep navy (#0A1A2B) · graphite (#2A2F36) · muted cyan (#5E8FA3) · of
 8. Favor concise precision over visual excess.
 9. Keep all outputs production-ready and reusable by humans and agents.
 10. In case of conflict between files: `design_tokens.yaml` > `brand/core.md` > channel files > other files.
+
+<!-- claude-md-modeles v4 (2026-10-18) — remplace claude-md-opus5 v1/v3 -->
+## Règles modèles (génération 5.5 et Fable 5.1)
+Source : guides de migration et de prompting officiels (platform.claude.com/docs).
+
+### Effort — seul levier de la réflexion
+| Modèle | Défaut | Monter (high, puis xhigh si gain mesuré) | Descendre |
+|---|---|---|---|
+| Opus 5.5 | `medium` | tâche longue ou difficile | `low` pour le simple |
+| Sonnet 5.5 | `medium` | code difficile ou long | `low` pour le chat |
+| Haiku 5.5 | `low` | consignes strictes : `high` | — |
+| Fable 5.1 | `high` | `xhigh`/`max` seulement sur gain mesuré | `medium` si la qualité tient |
+- Moins de réflexion : baisser l'effort, ne pas l'écrire dans le prompt.
+- Ne pas demander d'écrire le raisonnement dans la réponse.
+
+### Comportement
+- Demande faite et vérifiée : s'arrêter et rendre compte. Fonctionnalités, tests, fichiers
+  ou refactorings non demandés : les proposer en fin de réponse, ne pas les faire.
+- Revues : celles demandées ou prévues (dont la vérification indépendante) ; pas de tours
+  supplémentaires de sa propre initiative.
+- Changement exécutable : le valider par un vrai contrôle (tests, build, type-check) ;
+  sinon dire lequel n'a pas tourné et pourquoi.
+- Haiku lit, mesure, extrait ; il ne valide jamais un travail (revue : Sonnet ou plus).
+- Éditer chirurgicalement, sans réécrire un fichier entier.
+- Actions destructrices (suppression, `git push --force`, publication externe) : demander avant.
+- Ne pas contourner un test pour le faire passer.
+- Ne rien affirmer sur du code non ouvert.
+- Longues séquences d'outils : brefs points d'avancement ; appels indépendants groupés
+  dans un même tour.
+- Ton normal : pas de majuscules ni de « TOUJOURS/JAMAIS » pour insister.
+
+### Données
+- Fable et Mythos : conservation 30 jours, pas de ZDR. Aucune donnée professionnelle ou
+  sensible soumise à une exigence de non-rétention.
+
+### Code qui appelle l'API
+- Interdits (erreur 400) : `temperature`/`top_p`/`top_k` non défaut, `budget_tokens`,
+  prefill (le dernier message doit être `user`), `tool_choice` `any`/`tool` sur Opus 5.5,
+  Sonnet 5.5 et Fable 5.1 (utiliser `auto` + `strict: true`).
+- Effort via `output_config.effort` ; `max_tokens` couvre réflexion + réponse.
+- Lire les blocs par `type` ; traiter `stop_reason` `refusal` et `max_tokens`.
+- Historique en ajout seul (réécrire un tour passé invalide la réflexion).
+<!-- /claude-md-modeles v4 -->

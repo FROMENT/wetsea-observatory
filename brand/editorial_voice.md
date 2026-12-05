@@ -35,15 +35,28 @@ incertitudes et décisions, mais elle doit conserver cette progression.
 
 ## Hiérarchie de preuve
 
+> **Source canonique de la taxonomie de preuve.** Pour ajouter ou retirer un
+> label : modifier **uniquement ce fichier**. Les autres fichiers y renvoient au
+> lieu de reproduire la liste (`notebooklm/directives.md`,
+> `wetsea-packaging/`). Le code l'implémente dans
+> `wetsea-packaging/src/schema.ts` (`FACT_LABELS`), qui cite ce fichier.
+
 - Séparer clairement les faits observés des interprétations.
 - Préférer les sources primaires et les exemples nommés.
 - Signaler les limites documentaires au lieu de combler les vides.
 - Utiliser, lorsque nécessaire, les labels :
-  - `[OBSERVED]`
-  - `[INFERRED]`
-  - `[HYPOTHETICAL]`
-  - `[UNKNOWN]`
+  - `[OBSERVED]` — donnée mesurable, directement documentée
+  - `[INFERRED]` — extrapolation logique à partir de l'observé
+  - `[HYPOTHETICAL]` — plausible mais non prouvé, signalé comme tel
+  - `[UNKNOWN]` — inconnue assumée ; préférable au comblement d'un vide
 - Ne jamais transformer une hypothèse en certitude narrative.
+
+Ces quatre labels forment **un seul axe** : le degré d'établissement d'une
+affirmation. Le cadrage d'une affirmation — idéologique, émotionnel, militant —
+est un **autre axe** et ne constitue pas un label de preuve : la position du
+canon sur l'idéologie est de l'écarter, pas de l'étiqueter puis de la publier
+comme fait. Une affirmation à cadrage idéologique s'attribue à son auteur dans
+le corps du texte ; elle ne devient pas un « fait marquant ».
 
 ---
 

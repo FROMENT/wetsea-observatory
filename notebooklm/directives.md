@@ -43,11 +43,21 @@ Output must:
 5. Separate facts from interpretation.
 
 ## SCIENTIFIC RIGOR
+
+Canonical taxonomy: **`../brand/editorial_voice.md` § Hiérarchie de preuve.**
+Referenced here, not owned here, so the two cannot drift apart.
+
 Separate explicitly:
 - `[OBSERVED]`: measurable facts.
 - `[INFERRED]`: logical extrapolations.
 - `[HYPOTHETICAL]`: plausible but unproven ideas.
-- `[IDEOLOGICAL]`: politically/emotionally framed claims.
+- `[UNKNOWN]`: an acknowledged gap — preferred over filling it.
+
+These four form a single axis: how well established a claim is. An
+ideologically or emotionally framed claim sits on a different axis — attribute
+it to its author in the body; never promote it to a labelled fact. (An earlier
+version of this file listed `[IDEOLOGICAL]` as a fourth label, which contradicted
+both the canon and the ROLE section above: "Avoid: ideology".)
 
 Consensus alone is not evidence.
 
